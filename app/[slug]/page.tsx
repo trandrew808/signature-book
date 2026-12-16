@@ -39,12 +39,17 @@ export default function BoothPage({ params }: { params: Promise<{ slug: string }
   useEffect(() => { touch(); return () => { if (idleTimer.current) clearTimeout(idleTimer.current); }; // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [current, thanks, unlock]);
 
+  // Guest filter: everything, still waiting for a note, or already signed. Resets when the booth goes idle.
+  const [filter, setFilter] = useState<"all" | "unsigned" | "signed">("all");
+  useEffect(() => { if (idle) setFilter("all"); }, [idle]);
+  const counts = useMemo(() => ({ signed: photos.filter((p) => !!p.signed_path).length, unsigned: photos.filter((p) => !p.signed_path).length }), [photos]);
   const { recent, earlier } = useMemo(() => {
     const cutoff = Date.now() - RECENT_MS;
-    const recent = photos.filter((p) => Date.parse(p.created_at) > cutoff && !p.signed_path).slice(0, 6);
-    const earlier = photos.filter((p) => !recent.includes(p));
+    const shown = filter === "all" ? photos : photos.filter((p) => (filter === "signed") === !!p.signed_path);
+    const recent = filter === "signed" ? [] : shown.filter((p) => Date.parse(p.created_at) > cutoff && !p.signed_path).slice(0, 6);
+    const earlier = shown.filter((p) => !recent.includes(p));
     return { recent, earlier };
-  }, [photos]);
+  }, [photos, filter]);
 
   const qr = fileUrl(event?.qr_path);
 
@@ -116,12 +121,22 @@ export default function BoothPage({ params }: { params: Promise<{ slug: string }
           {status === "ready" && photos.length === 0 && (
             <div className="empty"><h3>The lounge is warming up</h3><p>Portraits appear here moments after they're taken. Step in front of the camera and smile.</p></div>
           )}
+          {photos.length > 0 && (
+            <div className="seg filter" role="group" aria-label="Show">
+              <button aria-pressed={filter === "all"} onClick={() => { setFilter("all"); touch(); }}>All</button>
+              <button aria-pressed={filter === "unsigned"} onClick={() => { setFilter("unsigned"); touch(); }}>Not signed yet · {counts.unsigned}</button>
+              <button aria-pressed={filter === "signed"} onClick={() => { setFilter("signed"); touch(); }}>Signed · {counts.signed}</button>
+            </div>
+          )}
+          {status === "ready" && photos.length > 0 && recent.length + earlier.length === 0 && (
+            <div className="empty"><p>{filter === "signed" ? "No notes written yet. Be the first." : "Every portrait has a note. Thank you!"}</p></div>
+          )}
           {recent.length > 0 && (<>
             <div className="section-label"><span className="eyebrow">Just taken</span></div>
             <div className="grid recent">{recent.map((p) => <Tile key={p.id} p={p} />)}</div>
           </>)}
           {earlier.length > 0 && (<>
-            <div className="section-label"><span className="eyebrow">Earlier tonight</span></div>
+            <div className="section-label"><span className="eyebrow">{filter === "signed" ? "Signed tonight" : filter === "unsigned" ? "Waiting for a note" : "Earlier tonight"}</span></div>
             <div className="grid">{earlier.map((p) => <Tile key={p.id} p={p} />)}</div>
           </>)}
         </div>

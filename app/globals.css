@@ -170,3 +170,8 @@ h1,h2,h3{font-family:var(--display);font-weight:500;margin:0;text-wrap:balance;l
 .selectable button,.selectable .tbtn,.selectable .tile-x{-webkit-user-select:none;user-select:none}
 .cmd{display:flex;align-items:center;gap:8px;margin-top:6px;flex-wrap:wrap}
 .cmd code{font-size:12px;padding:6px 8px;background:var(--bg);border:1px solid var(--line);overflow-wrap:anywhere}
+
+/* booth grid filter (All / Not signed yet / Signed) */
+.seg.filter{margin:14px auto 4px;width:max-content;max-width:100%}
+.seg.filter button{padding:10px 18px;font-size:13px}
+@media (max-width:520px){.seg.filter button{padding:9px 10px;font-size:11px;letter-spacing:.04em}}
