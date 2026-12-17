@@ -84,6 +84,7 @@ export default function SignCanvas({ src, onClose, onSave }:
   const strokesRef = useRef<Stroke[]>([]);
   const liveRef = useRef<Stroke | null>(null);
   const [frame, setFrame] = useState<FrameStyle>("print");
+  const [intro, setIntro] = useState(true); // welcome card: explains the frame choice and that any note goes
   const [ink, setInk] = useState(INKS[0].color);
   const [size, setSize] = useState(1);
   const [dbg, setDbg] = useState<string | null>(null);
@@ -267,6 +268,27 @@ export default function SignCanvas({ src, onClose, onSave }:
         <button className="tbtn" onClick={() => { strokesRef.current = []; redraw(); }}>Clear</button>
         <button className="primary" onClick={save} disabled={saving || !loaded}>{saving ? "Saving…" : "Save to the book"}</button>
       </div>
+      {intro && (
+        <div className="intro" role="dialog" aria-label="Make this one yours">
+          <div className="intro-card">
+            <div className="eyebrow">For the couple</div>
+            <h3>Make this one yours</h3>
+            <p>Sign it, write them a message, draw something. It's saved straight into their book.</p>
+            <div className="intro-choices">
+              <button className="intro-ch" aria-pressed={frame === "print"} onClick={() => { switchFrame("print"); setIntro(false); }}>
+                <div className="mini"><div className="pf"><div className="ph" /><div className="bd"><svg viewBox="0 0 52 18" fill="none" stroke="#2B2B2B" strokeWidth="1.6" strokeLinecap="round"><path d="M6 12c3-8 6-8 7 0 1 6 4 4 6-2 2-5 4-3 5 1s3 3 6-2M34 7c-3 0-5 3-4 6s5 2 6-1M43 5l-1 9" /></svg></div></div></div>
+                <b>Print frame</b><small>A white border with room to write underneath.</small>
+              </button>
+              <button className="intro-ch" aria-pressed={frame === "none"} onClick={() => { switchFrame("none"); setIntro(false); }}>
+                <div className="mini"><div className="po"><svg viewBox="0 0 52 78" fill="none" stroke="#fff" strokeWidth="1.8" strokeLinecap="round"><path d="M8 60c3-8 6-8 7 0 1 6 4 4 6-2 2-5 4-3 5 1s3 3 6-2M36 55c-3 0-5 3-4 6s5 2 6-1M44 52l-1 9" /><path d="M14 14c4-6 10-6 12 0 2-6 8-6 12 0 2 6-6 12-12 18-6-6-14-12-12-18z" stroke="#C9A3A0" /></svg></div></div>
+                <b>Photo only</b><small>Write right on the portrait.</small>
+              </button>
+            </div>
+            <button className="primary" onClick={() => setIntro(false)}>Start writing</button>
+            <div className="intro-hint">You can switch frames any time with the toggle up top.</div>
+          </div>
+        </div>
+      )}
       {msg && <div className="toast">{msg}</div>}
       {debugOn && <div className="dbg">{dbg || "debug: write a stroke"}</div>}
     </div>

@@ -175,3 +175,25 @@ h1,h2,h3{font-family:var(--display);font-weight:500;margin:0;text-wrap:balance;l
 .seg.filter{margin:14px auto 4px;width:max-content;max-width:100%}
 .seg.filter button{padding:10px 18px;font-size:13px}
 @media (max-width:520px){.seg.filter button{padding:9px 10px;font-size:11px;letter-spacing:.04em}}
+
+/* signing screen welcome card */
+.intro{position:absolute;inset:0;z-index:5;background:rgba(18,16,15,.78);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);display:grid;place-items:center;padding:24px;animation:fade .3s ease}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+.intro-card{background:#FBF9F6;color:#2B2B2B;border-radius:16px;padding:30px 28px 24px;width:100%;max-width:520px;text-align:center;box-shadow:0 30px 80px rgba(0,0,0,.5)}
+.intro-card h3{font-family:var(--display);font-weight:400;font-size:clamp(28px,4vw,38px);line-height:1.1;margin:8px 0 10px}
+.intro-card p{font-size:16px;color:#7A746E;margin:0 auto 20px;max-width:36ch}
+.intro-choices{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:18px}
+.intro-ch{border:1.5px solid #E2DCD5;border-radius:12px;padding:14px 12px 16px;background:#fff;color:inherit;text-align:center;transition:border-color .2s,transform .15s}
+.intro-ch[aria-pressed="true"]{border-color:#2B2B2B;box-shadow:0 0 0 3px rgba(43,43,43,.06)}
+.intro-ch:active{transform:scale(.98)}
+.intro-ch .mini{height:110px;display:grid;place-items:center;margin-bottom:10px}
+.intro-ch b{display:block;font-weight:500;font-size:15px}
+.intro-ch small{display:block;font-size:13px;color:#7A746E;line-height:1.35;margin-top:3px}
+.intro-ch .pf{width:66px;background:#fff;box-shadow:0 2px 10px rgba(0,0,0,.18);padding:5px 5px 0}
+.intro-ch .pf .ph{aspect-ratio:2/3;background:linear-gradient(#E7E2DB,#CFC8BF)}
+.intro-ch .pf .bd{height:22px;position:relative}.intro-ch .pf .bd svg{position:absolute;inset:0;width:100%;height:100%}
+.intro-ch .po{width:66px;aspect-ratio:2/3;background:linear-gradient(#E7E2DB,#CFC8BF);box-shadow:0 2px 10px rgba(0,0,0,.18);position:relative}
+.intro-ch .po svg{position:absolute;inset:0;width:100%;height:100%}
+.intro-card .primary{margin:0 auto;background:#2B2B2B;color:#fff}
+.intro-hint{font-size:13px;color:#7A746E;margin-top:12px}
+@media (max-width:480px){.intro{padding:14px}.intro-card{padding:22px 18px 18px}.intro-ch .mini{height:84px}}

@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Signature Book intro mockup</title>
+<meta name="claude:search" content="Mockup of the welcome pop-up guests see when they open a portrait in the Signature Book iPad app: it explains the print frame vs photo-only choice and invites them to write a message or draw, not just sign. Two variants side by side, a card chooser and a lighter tip banner, shown inside an iPad-shaped frame. Design review page.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;1,400&family=Montserrat:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F4F1EC;--fg:#2B2B2B;--fg2:#7A746E;--line:#E2DCD5;--card:#fff;--accent:#C9A3A0;--ink:#1F1D1C;--ink2:#2A2726;--cream:#F1EAE5;--creamdim:#A89E99;--rule:#3A3532}
+:root:not([data-theme="light"]){@media (prefers-color-scheme:dark){--bg:#171514;--fg:#F1EAE5;--fg2:#A89E99;--line:#2E2A28;--card:#1F1C1B}}
+*{box-sizing:border-box}html,body{margin:0}
+body{background:var(--bg);color:var(--fg);font-family:Montserrat,system-ui,sans-serif;font-weight:300;line-height:1.5;padding:28px 16px 60px}
+h1,h2,.display{font-family:"Playfair Display",Georgia,serif;font-weight:400;margin:0}
+.eyebrow{font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--accent)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.hd{max-width:1180px;margin:0 auto 22px}
+.hd h1{font-size:34px;line-height:1.1;margin:6px 0 8px}
+.hd p{color:var(--fg2);max-width:62ch;margin:0}
+.row{max-width:1180px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:28px;align-items:start}
+.opt h2{font-size:22px;margin-bottom:4px}.opt .sub{color:var(--fg2);font-size:14px;margin:0 0 12px;min-height:42px}
+.rec{display:inline-block;font-size:10px;letter-spacing:.18em;text-transform:uppercase;border:1px solid var(--accent);color:var(--accent);border-radius:999px;padding:3px 9px;margin-left:8px;vertical-align:middle}
+/* ---- iPad frame + sign screen replica ---- */
+.ipad{background:#0B0B0B;border-radius:28px;padding:14px;box-shadow:0 30px 60px rgba(0,0,0,.25);max-width:560px;margin:0 auto}
+.scr{position:relative;background:var(--ink);color:var(--cream);aspect-ratio:3/4;border-radius:14px;overflow:hidden;display:flex;flex-direction:column;font-size:13px;container-type:inline-size}
+.top{display:flex;align-items:flex-start;gap:12px;padding:12px 14px 10px;border-bottom:1px solid var(--rule)}
+.top .t{font-family:"Playfair Display",serif;font-size:22px;line-height:1.1}.top .s{font-size:11px;color:var(--creamdim);margin-top:2px}
+.seg{margin-left:auto;display:flex;border:1px solid var(--rule);border-radius:999px;overflow:hidden;font-size:9px;letter-spacing:.08em;text-transform:uppercase;align-self:center}
+.seg span{padding:7px 10px;color:var(--creamdim);white-space:nowrap}.seg span.on{background:var(--cream);color:var(--ink)}
+.back{font-size:9px;letter-spacing:.08em;text-transform:uppercase;color:var(--creamdim);align-self:center}
+.stage{flex:1;display:grid;place-items:center;padding:14px}
+.paper{background:#FBF9F6;width:min(78%,300px);padding:5% 5% 0;box-shadow:0 12px 30px rgba(0,0,0,.35)}
+.photo{aspect-ratio:2/3;background:radial-gradient(ellipse at 50% 20%,#fff 0,#ECE8E2 40%,#D8D2CA 100%);position:relative;overflow:hidden}
+.photo::before,.photo::after{content:"";position:absolute;bottom:0;border-radius:40% 40% 0 0;background:#9A8F87}
+.photo::before{left:22%;width:24%;height:60%;background:linear-gradient(#3B3A3F,#2B2A2E)}
+.photo::after{left:50%;width:26%;height:56%;background:linear-gradient(#7C9CB0,#5E7D92)}
+.photo i{position:absolute;top:14%;width:11%;aspect-ratio:1;border-radius:50%;background:#C9A58F}
+.photo i.a{left:28%;top:30%}.photo i.b{left:57%;top:34%}
+.band{height:34%;aspect-ratio:auto;position:relative}
+.band svg{position:absolute;inset:0;width:100%;height:100%}
+.tools{display:flex;align-items:center;gap:8px;padding:10px 12px;border-top:1px solid var(--rule);font-size:9px;letter-spacing:.08em;text-transform:uppercase;color:var(--creamdim)}
+.dot{width:22px;height:22px;border-radius:50%}.dot.k{background:#1F1D1C;box-shadow:0 0 0 2px var(--ink),0 0 0 3px var(--accent)}.dot.w{background:#fff}.dot.r{background:var(--accent)}
+.pill{border:1px solid var(--rule);border-radius:999px;padding:6px 10px}.pill.on{background:var(--cream);color:var(--ink)}
+.save{margin-left:auto;background:#6E6966;color:var(--ink);border-radius:999px;padding:9px 14px}
+/* ---- Variant A: choice cards ---- */
+.veil{position:absolute;inset:0;background:rgba(18,16,15,.78);backdrop-filter:blur(6px);display:grid;place-items:center;padding:20px;transition:opacity .35s}
+.veil.off{opacity:0;pointer-events:none}
+.modal{background:#FBF9F6;color:var(--fg);border-radius:14px;padding:22px 22px 18px;width:100%;max-width:400px;text-align:center;box-shadow:0 30px 80px rgba(0,0,0,.5)}
+.modal h3{font-family:"Playfair Display",serif;font-weight:400;font-size:clamp(22px,7cqw,30px);line-height:1.1;margin:6px 0 8px}
+.modal p{font-size:12px;color:var(--fg2);margin:0 auto 16px;max-width:34ch}
+.choices{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px}
+.ch{border:1.5px solid var(--line);border-radius:10px;padding:10px 10px 12px;background:#fff;cursor:pointer;text-align:center;transition:border-color .2s,transform .2s;color:inherit;font:inherit}
+.ch.on{border-color:var(--fg);box-shadow:0 0 0 3px rgba(43,43,43,.06)}.ch:active{transform:scale(.98)}
+.ch .mini{height:84px;display:grid;place-items:center;margin-bottom:8px}
+.ch b{display:block;font-weight:500;font-size:12px;letter-spacing:.02em}.ch small{display:block;font-size:10.5px;color:var(--fg2);line-height:1.35;margin-top:2px}
+.mini .pf{width:52px;background:#fff;box-shadow:0 2px 8px rgba(0,0,0,.18);padding:4px 4px 0}
+.mini .pf .ph{aspect-ratio:2/3;background:linear-gradient(#E7E2DB,#CFC8BF)}
+.mini .pf .bd{height:18px;position:relative}.mini .pf .bd svg{position:absolute;inset:0;width:100%;height:100%}
+.mini .po{width:52px;aspect-ratio:2/3;background:linear-gradient(#E7E2DB,#CFC8BF);box-shadow:0 2px 8px rgba(0,0,0,.18);position:relative}
+.mini .po svg{position:absolute;inset:0;width:100%;height:100%}
+.go{display:inline-block;background:var(--fg);color:#fff;border:0;border-radius:999px;padding:11px 22px;font:inherit;font-size:11px;letter-spacing:.14em;text-transform:uppercase;font-weight:500;cursor:pointer}
+.hint{font-size:10px;color:var(--fg2);margin:10px 0 0}
+/* ---- Variant B: tip banner ---- */
+.tip{position:absolute;left:14px;right:14px;top:84px;background:rgba(251,249,246,.97);color:var(--fg);border-radius:12px;padding:12px 14px;display:flex;gap:12px;align-items:center;box-shadow:0 16px 40px rgba(0,0,0,.4);transition:opacity .4s,transform .4s}
+.tip.off{opacity:0;transform:translateY(-8px);pointer-events:none}
+.tip .ic{width:38px;height:38px;border-radius:50%;background:var(--accent);display:grid;place-items:center;flex:none}
+.tip b{display:block;font-family:"Playfair Display",serif;font-weight:400;font-size:16px;line-height:1.15}
+.tip span{font-size:11px;color:var(--fg2);display:block;margin-top:2px}
+.tip .x{margin-left:auto;font-size:9px;letter-spacing:.12em;text-transform:uppercase;color:var(--fg2);border:1px solid var(--line);border-radius:999px;padding:6px 10px;flex:none}
+.replay{display:block;margin:12px auto 0;background:none;border:1px solid var(--line);color:var(--fg2);border-radius:999px;padding:8px 16px;font:inherit;font-size:11px;letter-spacing:.1em;text-transform:uppercase;cursor:pointer}
+</style>
+
+<div class="hd">
+  <div class="eyebrow">Signature Book · mockup</div>
+  <h1>Welcome pop-up on the signing screen</h1>
+  <p>Two ways to tell guests what they can do before they pick up the Pencil. Tap around — both are interactive. Neither touches the live site yet.</p>
+</div>
+
+<div class="row">
+
+  <!-- ================= A ================= -->
+  <div class="opt">
+    <h2>A · Pick your frame <span class="rec">Recommended</span></h2>
+    <p class="sub">One tap and they're in. The frame choice becomes the first thing they do, so nobody discovers "Photo only" by accident, and the copy sets the tone: message, doodle, inside joke — anything.</p>
+    <div class="ipad"><div class="scr" id="scrA">
+      <div class="top"><div><div class="t">Write your note</div><div class="s">Use the Pencil or your finger. It's saved for the couple.</div></div><div class="seg"><span class="on" id="segA1">Print frame</span><span id="segA2">Photo only</span></div><div class="back">Back</div></div>
+      <div class="stage"><div class="paper" id="paperA"><div class="photo"><i class="a"></i><i class="b"></i></div><div class="band"><svg viewBox="0 0 300 100" fill="none" stroke="#2B2B2B" stroke-width="3" stroke-linecap="round"><path d="M28 62c10-30 22-30 26 0 3 22 12 20 20-4 6-18 14-14 16 2 2 16 10 14 22-10M140 40c-14 0-22 12-16 26 6 12 22 8 26-6M176 32l-4 42M190 50c6-16 20-14 18 2s-10 24-22 12M226 30c10 2 22 2 36 0M232 58c8 0 16 0 24-2"/></svg></div></div></div>
+      <div class="tools"><span class="dot k"></span><span class="dot w"></span><span class="dot r"></span><span class="pill">Fine</span><span class="pill on">Pen</span><span class="pill">Marker</span><span class="pill">Undo</span><span class="save">Save to the book</span></div>
+      <div class="veil" id="veilA">
+        <div class="modal">
+          <div class="eyebrow">For the couple</div>
+          <h3>Make this one yours</h3>
+          <p>Sign it, write them a message, draw something. It's saved straight into their book.</p>
+          <div class="choices">
+            <button class="ch on" data-f="print"><div class="mini"><div class="pf"><div class="ph"></div><div class="bd"><svg viewBox="0 0 52 18" fill="none" stroke="#2B2B2B" stroke-width="1.6" stroke-linecap="round"><path d="M6 12c3-8 6-8 7 0 1 6 4 4 6-2 2-5 4-3 5 1s3 3 6-2M34 7c-3 0-5 3-4 6s5 2 6-1M43 5l-1 9"/></svg></div></div></div><b>Print frame</b><small>A white border with room to write underneath.</small></button>
+            <button class="ch" data-f="none"><div class="mini"><div class="po"><svg viewBox="0 0 52 78" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round"><path d="M8 60c3-8 6-8 7 0 1 6 4 4 6-2 2-5 4-3 5 1s3 3 6-2M36 55c-3 0-5 3-4 6s5 2 6-1M44 52l-1 9"/><path d="M14 14c4-6 10-6 12 0 2-6 8-6 12 0 2 6-6 12-12 18-6-6-14-12-12-18z" stroke="#C9A3A0"/></svg></div></div><b>Photo only</b><small>Write right on the portrait.</small></button>
+          </div>
+          <button class="go" id="goA">Start writing</button>
+          <p class="hint">You can switch frames any time with the toggle up top.</p>
+        </div>
+      </div>
+    </div></div>
+    <button class="replay" data-replay="A">Replay pop-up</button>
+  </div>
+
+  <!-- ================= B ================= -->
+  <div class="opt">
+    <h2>B · Soft tip</h2>
+    <p class="sub">No blocking step. A card slides in over the photo, points at the toggle, and disappears on the first stroke or after 8 seconds. Faster, but easier to ignore — some guests will still only sign.</p>
+    <div class="ipad"><div class="scr" id="scrB">
+      <div class="top"><div><div class="t">Write your note</div><div class="s">Use the Pencil or your finger. It's saved for the couple.</div></div><div class="seg"><span class="on">Print frame</span><span>Photo only</span></div><div class="back">Back</div></div>
+      <div class="stage"><div class="paper"><div class="photo"><i class="a"></i><i class="b"></i></div><div class="band"></div></div></div>
+      <div class="tools"><span class="dot k"></span><span class="dot w"></span><span class="dot r"></span><span class="pill">Fine</span><span class="pill on">Pen</span><span class="pill">Marker</span><span class="pill">Undo</span><span class="save">Save to the book</span></div>
+      <div class="tip" id="tipB">
+        <div class="ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><path d="M4 20l4-1 11-11-3-3L5 16z"/><path d="M14 7l3 3"/></svg></div>
+        <div><b>Not just a signature</b><span>Write them a message or draw something. Want the white border off? Tap <u>Photo only</u> up top.</span></div>
+        <div class="x">Got it</div>
+      </div>
+    </div></div>
+    <button class="replay" data-replay="B">Replay tip</button>
+  </div>
+
+</div>
+
+<style>
+.notes{max-width:1180px;margin:40px auto 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px}
+.note{border:1px solid var(--line);background:var(--card);padding:16px 18px;font-size:14px}
+.note h3{font-family:"Playfair Display",serif;font-weight:400;font-size:18px;margin:0 0 6px}
+.note ul{margin:0;padding-left:18px;color:var(--fg2)}.note li{margin:3px 0}
+</style>
+<div class="notes">
+  <div class="note"><h3>Copy, final</h3><ul><li><b>Eyebrow</b> — For the couple</li><li><b>Title</b> — Make this one yours</li><li><b>Body</b> — Sign it, write them a message, draw something. It's saved straight into their book.</li><li><b>Cards</b> — Print frame: A white border with room to write underneath. · Photo only: Write right on the portrait.</li><li><b>Button</b> — Start writing</li></ul></div>
+  <div class="note"><h3>Behavior</h3><ul><li>Shows every time a portrait is opened (each guest is new); dismissed by tapping a card or Start writing.</li><li>The card tapped sets the frame; the top toggle still works after.</li><li>Default stays Print frame.</li><li>Pop-up is skipped when the guest came back via Undo/Back on the same photo.</li></ul></div>
+  <div class="note"><h3>Why A over B</h3><ul><li>Guests have had a drink; one clear choice beats a fading hint.</li><li>Makes "Photo only" discoverable — right now the toggle reads like a setting, not an invitation.</li><li>Costs one tap. The whole flow is still tap portrait → tap frame → write → save.</li></ul></div>
+</div>
+
+<script>
+const veilA=document.getElementById('veilA'),paperA=document.getElementById('paperA'),bandA=paperA.querySelector('.band'),segA1=document.getElementById('segA1'),segA2=document.getElementById('segA2');
+let frameA='print';
+function applyA(){const print=frameA==='print';paperA.style.padding=print?'5% 5% 0':'0';paperA.style.background=print?'#FBF9F6':'transparent';paperA.style.boxShadow=print?'':'0 12px 30px rgba(0,0,0,.35)';bandA.style.display=print?'':'none';segA1.classList.toggle('on',print);segA2.classList.toggle('on',!print);}
+document.querySelectorAll('#veilA .ch').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('#veilA .ch').forEach(x=>x.classList.remove('on'));b.classList.add('on');frameA=b.dataset.f;applyA();setTimeout(()=>veilA.classList.add('off'),220);}));
+document.getElementById('goA').addEventListener('click',()=>veilA.classList.add('off'));
+const tipB=document.getElementById('tipB');let tB;
+function showB(){tipB.classList.remove('off');clearTimeout(tB);tB=setTimeout(()=>tipB.classList.add('off'),8000);}
+tipB.querySelector('.x').addEventListener('click',()=>tipB.classList.add('off'));
+document.getElementById('scrB').querySelector('.stage').addEventListener('pointerdown',()=>tipB.classList.add('off'));
+showB();
+document.querySelectorAll('[data-replay]').forEach(b=>b.addEventListener('click',()=>{if(b.dataset.replay==='A'){veilA.classList.remove('off');}else showB();}));
+</script>
+</body>
+</html>
